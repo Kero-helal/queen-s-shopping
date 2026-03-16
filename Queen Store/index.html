@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كوين ستور</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+      background: #f8f9fa;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 15px; }
+
+    .header {
+      background: #111;
+      color: #fff;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: bold; color: #ff69b4; }
+
+    .lang-switch { display: flex; gap: 10px; font-size: 0.95rem; }
+    .lang-switch a { color: #ccc; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
+    .lang-switch a.active, .lang-switch a:hover { background: #333; color: white; }
+
+    .search-container {
+      flex: 1;
+      min-width: 300px;
+      max-width: 950px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 55px 12px 20px;
+      border: 2px solid #444;
+      border-radius: 50px;
+      background: #222;
+      color: white;
+      font-size: 1.05rem;
+    }
+    .search-input:focus { border-color: #ff69b4; outline: none; }
+
+    .search-icon {
+      position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+      color: #aaa; font-size: 1.25rem;
+    }
+
+    .icons-nav {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+
+    .icons-nav a {
+      color: #eee; font-size: 1.25rem; text-decoration: none; position: relative;
+    }
+    .icons-nav a:hover { color: #ff69b4; }
+
+    .badge {
+      position: absolute; top: -9px; right: -10px;
+      background: #ff69b4; color: black; font-size: 0.7rem;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .info-links a {
+      color: #ddd; padding: 8px 16px; border: 1px solid #555;
+      border-radius: 8px; background: #1c1c1c; text-decoration: none;
+      font-size: 0.98rem; transition: 0.25s;
+    }
+    .info-links a:hover {
+      background: #ff69b4; color: black; border-color: #ff69b4;
+    }
+
+    /* Hero */
+    .hero {
+      height: 65vh; min-height: 500px;
+      background: url('images/hero-banner.jpg') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: white; position: relative;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 20px; }
+    .hero-title { font-size: 3.4rem; margin-bottom: 20px; }
+    .hero-subtitle { font-size: 1.4rem; margin-bottom: 30px; }
+    .hero-btn {
+      background: #ff69b4; color: white; padding: 14px 40px;
+      border-radius: 50px; text-decoration: none; font-size: 1.2rem; font-weight: bold;
+    }
+    .hero-btn:hover { background: #e0459a; transform: translateY(-3px); }
+
+    /* Featured Section */
+    .featured {
+      padding: 60px 0;
+      background: white;
+    }
+
+    .featured-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .featured-header h3 {
+      color: #555;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .featured-header h2 {
+      color: #c71585;
+      font-size: 2.6rem;
+      margin: 0;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #d81b60;
+      font-size: 2.2rem;
+      margin: 60px 0 40px;
+      font-weight: bold;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-name {
+      font-size: 1.15rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      min-height: 48px;
+    }
+
+    .product-desc {
+      font-size: 0.94rem;
+      color: #555;
+      margin-bottom: 14px;
+      min-height: 120px;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      color: #d81b60;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .product-old-price {
+      font-size: 1.05rem;
+      color: #999;
+      text-decoration: line-through;
+      margin-left: 12px;
+    }
+
+    .whatsapp-link {
+      color: #25D366;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .whatsapp-link:hover { text-decoration: underline; }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .add-to-cart {
+      flex: 1;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 0;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .add-to-cart:hover { background: #e0459a; }
+
+    .add-to-fav {
+      width: 44px;
+      height: 44px;
+      background: #f8f9fa;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 1.25rem;
+      color: #777;
+    }
+
+    .add-to-fav:hover {
+      background: #ffeef4;
+      color: #ff3366;
+      border-color: #ff69b4;
+    }
+
+    .shipping-info {
+      font-size: 0.88rem;
+      color: #2e7d32;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1200px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .grid-5 { grid-template-columns: 1fr; } }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 2000;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .modal-header {
+      padding: 20px 30px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 { margin: 0; color: #c71585; font-size: 2.1rem; }
+
+    .close-btn {
+      background: none; border: none; font-size: 2.2rem;
+      color: #777; cursor: pointer;
+    }
+    .close-btn:hover { color: #ff3366; }
+
+    .modal-body { padding: 30px; font-size: 1.05rem; line-height: 1.8; }
+    .modal-body p { margin-bottom: 1.4em; }
+
+    .faq-item { margin-bottom: 20px; }
+    .faq-question {
+      background: #fff5f8;
+      padding: 16px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.25s;
+    }
+    .faq-question:hover { background: #ffeef4; }
+
+    .faq-answer {
+      display: none;
+      padding: 20px 25px;
+      background: #fafafa;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .arrow { transition: transform 0.3s; }
+    .faq-question.active .arrow { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="top-bar">
+      <div class="logo">كوين ستور</div>
+
+      <div class="lang-switch">
+        <a href="#" class="active">عربي</a>
+        <a href="#">English</a>
+      </div>
+
+      <div class="search-container">
+        <input type="search" class="search-input" placeholder="ابحث عن منتجاتك المفضلة...">
+        <i class="fas fa-search search-icon"></i>
+      </div>
+
+      <nav class="icons-nav">
+        <a href="#" title="السلة">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge">0</span>
+        </a>
+        <a href="#" title="المفضلة">
+          <i class="fas fa-heart"></i>
+          <span class="badge">0</span>
+        </a>
+
+        <div class="info-links">
+          <a href="#" onclick="openModal('aboutModal')">نبذة عنا</a>
+          <a href="#" onclick="openModal('contactModal')">تواصل معنا</a>
+          <a href="#" onclick="openModal('faqModal')">الأسئلة الشائعة</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">تخفيضات تصل إلى 50%</h1>
+    <p class="hero-subtitle">أجمل الملابس – المكياج – أدوات المطبخ – المفروشات والمنسوجات بأسعار ما تتفوتش</p>
+    <a href="#" class="hero-btn">تسوقي الآن</a>
+  </div>
+</section>
+
+<!-- قسم حافظات السرير -->
+<section class="featured">
+  <div class="container">
+    <div class="featured-header">
+      <h3>تسوقي منتجاتك المفضلة الآن بأفضل الأسعار والعروض الحصرية</h3>
+      <h2>حافظات سراير مميزة</h2>
+    </div>
+
+    <div class="grid-5">
+
+      <!-- منتج 1 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-1.jpg" alt="حافظة 1">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد فاخرة</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض العيد – خصم 25% لفترة محدودة<br>
+            السعر بعد الخصم: ٤٢٥ جنيه (كان ٥٦٧ جنيه)<br>
+            شحن مجاني للطلبات فوق ٧٠٠ جنيه<br>
+            يصل خلال ٢–٤ أيام عمل داخل القاهرة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٢٥ جنيه <span class="product-old-price">٥٦٧ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 2 إلى 15 بنفس الطريقة تمامًا، كل واحد فيه الجملة الجديدة تحت + الرقم -->
+
+      <!-- منتج 2 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-2.jpg" alt="حافظة 2">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير مطبوعة</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض خاص – خصم ٣٠٪ على الكمية المحدودة<br>
+            السعر بعد الخصم: ٣٩٩ جنيه (كان ٥٧٠ جنيه)<br>
+            توصيل سريع خلال ٤٨ ساعة متاح<br>
+            جودة قطن ١٠٠٪ مضمونة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٣٩٩ جنيه <span class="product-old-price">٥٧٠ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+       <!-- منتج 3 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-3.jpg" alt="حافظة 3">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد مضادة للانزلاق</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض نهاية الموسم – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٧٩ جنيه (كان ٧٣٧ جنيه)<br>
+            يصل قبل العيد بإذن الله<br>
+            خامة عالية جدًا ومتينة
+          </p>
+          <p class="product-price">
+            ٤٧٩ جنيه <span class="product-old-price">٧٣٧ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 4 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-4.jpg" alt="حافظة 4">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير قطن 100%</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض رمضان – خصم ٢٠٪ + هدية صغيرة<br>
+            السعر بعد الخصم: ٣٥٠ جنيه (كان ٤٣٧ جنيه)<br>
+            توصيل مجاني للطلبات فوق ٨٠٠ جنيه<br>
+            ناعمة جدًا على الجلد
+          </p>
+          <p class="product-price">
+            ٣٥٠ جنيه <span class="product-old-price">٤٣٧ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 5 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-5.jpg" alt="حافظة 5">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد مزدوجة الطبقات</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض اليوم فقط – خصم ٤٠٪<br>
+            السعر بعد الخصم: ٥٢٠ جنيه (كان ٨٦٧ جنيه)<br>
+            توصيل خلال ٢٤–٤٨ ساعة داخل المناطق القريبة<br>
+            حماية كاملة للسرير
+          </p>
+          <p class="product-price">
+            ٥٢٠ جنيه <span class="product-old-price">٨٦٧ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 6 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-6.jpg" alt="حافظة 6">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير مطرزة</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            خصم ٢٨٪ على الطلبات اليوم<br>
+            السعر بعد الخصم: ٤٥٠ جنيه (كان ٦٢٥ جنيه)<br>
+            شحن سريع داخل الجمهورية<br>
+            تصميم أنيق وفخم
+          </p>
+          <p class="product-price">
+            ٤٥٠ جنيه <span class="product-old-price">٦٢٥ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 7 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-7.jpg" alt="حافظة 7">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد كشمير</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض نهاية الأسبوع – خصم ٣٢٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٣٤ جنيه)<br>
+            جودة عالية ومتانة مضمونة<br>
+            ناعمة ودافئة
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٣٤ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 8 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-8.jpg" alt="حافظة 8">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير مخمل</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            خصم ٢٥٪ + هدية تعبئة مجانية<br>
+            السعر بعد الخصم: ٥٩٠ جنيه (كان ٧٨٧ جنيه)<br>
+            نعومة فائقة ومظهر أنيق<br>
+            مناسبة للشتاء
+          </p>
+          <p class="product-price">
+            ٥٩٠ جنيه <span class="product-old-price">٧٨٧ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 9 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-9.jpg" alt="حافظة 9">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد مقاومة للبقع</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض خاص – خصم ٣٨٪ لليوم فقط<br>
+            السعر بعد الخصم: ٤٨٠ جنيه (كان ٧٧٤ جنيه)<br>
+            سهلة التنظيف والعناية<br>
+            متينة جدًا
+          </p>
+          <p class="product-price">
+            ٤٨٠ جنيه <span class="product-old-price">٧٧٤ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 10 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-10.jpg" alt="حافظة 10">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير مزدوجة الجوانب</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            خصم ٤٥٪ على الكمية المحدودة<br>
+            السعر بعد الخصم: ٦١٠ جنيه (كان ١١٠٩ جنيه)<br>
+            تصميم عصري وفخم<br>
+            راحة مضمونة
+          </p>
+          <p class="product-price">
+            ٦١٠ جنيه <span class="product-old-price">١١٠٩ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 11 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-11.jpg" alt="حافظة 11">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير سادة فاخرة</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            خصم ٢٢٪ على الطلبات الجديدة<br>
+            السعر بعد الخصم: ٣٧٩ جنيه (كان ٤٨٦ جنيه)<br>
+            ناعمة ومريحة للاستخدام اليومي
+          </p>
+          <p class="product-price">
+            ٣٧٩ جنيه <span class="product-old-price">٤٨٦ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 12 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-12.jpg" alt="حافظة 12">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد بطانية دافئة</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض شتوي – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٥٦٥ جنيه (كان ٨٦٩ جنيه)<br>
+            مثالية للشتاء والدفء
+          </p>
+          <p class="product-price">
+            ٥٦٥ جنيه <span class="product-old-price">٨٦٩ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 13 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-13.jpg" alt="حافظة 13">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير بقماش تنفس</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            خصم ٢٧٪ على الكمية المحدودة<br>
+            السعر بعد الخصم: ٤٦٠ جنيه (كان ٦٣٠ جنيه)<br>
+            تهوية ممتازة للصيف
+          </p>
+          <p class="product-price">
+            ٤٦٠ جنيه <span class="product-old-price">٦٣٠ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 14 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-14.jpg" alt="حافظة 14">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سجاد ٣ طبقات</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            عرض خاص – خصم ٤٢٪<br>
+            السعر بعد الخصم: ٦٨٠ جنيه (كان ١١٧٢ جنيه)<br>
+            عزل حراري وصوتي
+          </p>
+          <p class="product-price">
+            ٦٨٠ جنيه <span class="product-old-price">١١٧٢ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- منتج 15 -->
+      <div class="product-card">
+        <img src="images/hafiza-sajjada-15.jpg" alt="حافظة 15">
+        <div class="product-info">
+          <h3 class="product-name">حافظة سرير فاخرة جداً</h3>
+          <p class="product-desc">
+            +3 ألوان/أنماط أخرى متاحة<br>
+            خصم ٣٩٪ على الطلبات الكبيرة<br>
+            السعر بعد الخصم: ٧٢٠ جنيه (كان ١١٨٠ جنيه)<br>
+            راحة لا مثيل لها
+          </p>
+          <p class="product-price">
+            ٧٢٠ جنيه <span class="product-old-price">١١٨٠ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+      <!-- منتج 3 إلى 15 نفس الشكل، كل واحد فيه الجملة + الرقم -->
+    </div>
+  </div>
+</section>
+
+<!-- قسم ترنجات حريمي - 20 منتج -->
+<section class="featured">
+  <div class="container">
+    <div class="featured-header">
+      <h3>أحدث وأجمل الترنجات الحريمي بأسعار ما تتفوتش</h3>
+      <h2>ترنجات حريمي</h2>
+    </div>
+
+    <div class="grid-5">
+
+      <!-- ترنج 1 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-1.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 2 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-2.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 3 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-3.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 4 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-4.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 5 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-5.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 6 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-6.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 7 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-7.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 8 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-8.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 9 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-9.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 10 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-10.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 11 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-11.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 12 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-12.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 13 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-13.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 14 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-14.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 15 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-15.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 16 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-16.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 17 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-17.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 18 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-18.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 19 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-19.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 20 -->
+      <div class="product-card">
+        <img src="images/trainj-haremy-20.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- ترنج 2 إلى 20 نفس الشكل، كل واحد فيه الجملة + الرقم -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- قسم ترنجات حريمي - 20 منتج -->
+<section class="featured">
+  <div class="container">
+    <div class="featured-header">
+      <h3>أحدث وأجمل ادوات المطبخ بأسعار ما تتفوتش</h3>
+      <h2>ادوات مطبخ</h2>
+    </div>
+
+    <div class="grid-5">
+
+      <!-- ترنج 1 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-1.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 2 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-2.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 3 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-3.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 4 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-4.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 5 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-5.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 6 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-6.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 7 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-7.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 8 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-8.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 9 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-9.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 10 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-10.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 11 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-11.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 12 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-12.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 13 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-13.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 14 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-14.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 15 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-15.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 16 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-16.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 17 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-17.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 18 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-18.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 19 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-19.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ترنج 20 -->
+      <div class="product-card">
+        <img src="images/trainj-harem-20.jpg" alt="ترنج 1">
+        <div class="product-info">
+          <h3 class="product-name">ترنج حريمي كاجوال</h3>
+          <p class="product-desc">
+            +3 ألوان متاحة<br>
+            عرض خاص – خصم ٣٥٪<br>
+            السعر بعد الخصم: ٤٩٩ جنيه (كان ٧٦٨ جنيه)<br>
+            خامة قطن مريحة<br>
+            <span style="color:#25D366; font-weight:bold;">في كميات كتير والوان واشكال متنوعة ← تابعيني على الواتساب <a href="https://wa.me/201273193745" class="whatsapp-link">+20 12 73193745</a></span>
+          </p>
+          <p class="product-price">
+            ٤٩٩ جنيه <span class="product-old-price">٧٦٨ جنيه</span>
+          </p>
+          <div class="actions">
+            <button class="add-to-cart">إضافة إلى سلة التسوق</button>
+            <button class="add-to-fav"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- مودال نبذة عنا - النص الكامل -->
+<div id="aboutModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>نبذة عن كوين ستور</h2>
+      <button class="close-btn" onclick="closeModal('aboutModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p>كوين ستور هي متجر إلكتروني مصري بدأ برؤية واضحة من <strong>أميرة رمزي</strong> – السيدة اللي وقفت ورا الفكرة دي من أول يوم. المكان الرئيسي لينا في <strong>زهراء المعادي</strong>، خلف <strong>خير زمان</strong>، وده المكان اللي بنجهز منه الطلبات وننسق الشحنات كل يوم.</p>
+
+      <p>هدفنا الأساسي إننا نوفر لكل ست وبنت منتجات منزلية وشخصية بجودة عالية وسعر مناسب جدًا. بنشتغل على مجموعة واسعة من المنتجات: منسوجات، سجاد، مفروشات سراير وحافظات، ملابس حريمي وعبايات، مكياج ومنتجات عناية بالبشرة، أدوات مطبخ عصرية وعملية، وكمان إكسسوارات منزلية صغيرة تضيف لمسة جمال للبيت.</p>
+
+      <p>نظام الشحن عندنا سريع جدًا، غالبًا الطلب بيوصل خلال 1–4 أيام عمل داخل القاهرة والجيزة، وباقي المحافظات من 2–6 أيام حسب الشركة الشحن اللي بنتعامل معاها (أرامكس، فلاي، سمارت شيب... إلخ). بنحاول دايمًا نختار أفضل شركة شحن في الوقت ده عشان نضمن سرعة وأمان.</p>
+
+      <p>بالنسبة للدفع: بنعتمد نظام <strong>الدفع عند الاستلام</strong> بشكل أساسي، لكن عشان نسهل على العميل ونضمن جدية الطلب، بنطلب دفع <strong>نص المبلغ مقدمًا</strong> (عن طريق فوري أو إنستاباي أو تحويل بنكي)، ولما الطلب يوصل فعليًا بتدفعي الباقي كاش لمندوب الشحن. ده النظام اللي ثبت نجاحه معانا على مدار الفترة اللي فاتت، وبيساعدنا نغطي تكاليف الشحن والتعبئة وفي نفس الوقت يطمن العميل إن الطلب جد.</p>
+
+      <p>كوين ستور مش مجرد متجر، ده مشروع عائلي بيتميز بالمصداقية والاهتمام بالتفاصيل. أميرة شخصيًا بتشرف على اختيار المنتجات، فحص الجودة قبل الشحن، والرد على استفسارات العملاء. بنحب نسمع رأيكم وملاحظاتكم عشان نتحسن كل يوم.</p>
+
+      <p>لو بتدوري على جودة بأسعار معقولة، خدمة سريعة، وتعامل راقي... كوين ستور هي مكانك. شكرًا لثقتكم، ومستنيين طلبكم الجاي!</p>
+
+      <p>كمان بنحب نذكركم إن كل منتج بنختاره بعناية فائقة، وبنقارن الأسعار في السوق عشان نضمن إنكم بتاخدوا أحسن عرض ممكن. فريقنا صغير لكن شغله كبير، وبنعتبر كل عميلة جزء من العيلة. لو عندك أي اقتراح أو فكرة جديدة، قوليلنا على الواتساب وهنسمعك بكل اهتمام.</p>
+
+      <p>في الفترة الأخيرة، كترت طلبات حافظات السرير والسجاد، وده خلانا نزود المخزون في الألوان والمقاسات الشائعة عشان نلحق الطلبات كلها بسرعة. كمان بنشتغل على إضافة فئات جديدة زي أطقم المطبخ الرخامية والإكسسوارات الشتوية، فتابعينا.</p>
+
+      <p>كل ده عشان نكون دايمًا عند حسن ظنكم، ونقدملكم تجربة تسوق ممتعة وآمنة. مستنيين رسايلكم وطلباتكم على طول!</p>
+
+      <div style="margin-top:30px; text-align:center; background:#fff0f5; padding:25px; border-radius:12px;">
+        <p style="font-size:1.2rem; margin:0 0 10px 0;">
+          <strong>للتواصل والطلبات:</strong><br>
+          واتساب: <a href="https://wa.me/201273193745" style="color:#25D366; font-weight:bold;">+20 12 73193745</a>
+        </p>
+        <p style="margin:10px 0 0 0; color:#555;">
+          العنوان: زهراء المعادي – خلف خير زمان
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال تواصل معنا -->
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>تواصل معانا</h2>
+      <button class="close-btn" onclick="closeModal('contactModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p>في كوين ستور بنهتم جدًا إنك تحسي بالراحة والثقة وأنت بتطلبي مننا. بنعرف إن التسوق أونلاين محتاج طمأنينة، عشان كده بنحب نوضح كل حاجة بوضوح:</p>
+
+      <p>كل منتج بنصوره ونفحصه بنفسنا قبل ما يخرج من عندنا. لو المنتج وصلك ومش زي الصورة أو فيه أي عيب، بنقبل الإرجاع في خلال 7 أيام بدون نقاش. الشحن عندنا سريع وآمن، والمندوب هيوصلك الطلب لحد الباب وهتفحصيه قبل ما تدفعي الباقي.</p>
+
+      <p>نظام الدفع عندنا مريح جدًا: بنطلب نص المبلغ مقدمًا عشان نحجز المنتج ونغطي تكاليف الشحن، ولما الطلب يوصل بتدفعي الباقي كاش للمندوب. كده تكوني مطمئنة إن الطلب جد وإننا بنحترم وقتك وفلوسك.</p>
+
+      <p>فريقنا صغير لكن مخلص جدًا، وأي استفسار هيتلاقى رد سريع وودود. بنحب نسمع رأيكم ونطور معاكم. لو عندك أي سؤال عن منتج معين، مقاس، لون، توفر، أو حتى اقتراح لمنتج جديد نفسك تشوفيه عندنا، كلمنا على طول.</p>
+
+      <p>بنحاول نرد على كل رسالة في أقل من ساعة في أغلب الأوقات، ولو الرد اتأخر شوية يبقى عشان بنرد بعناية ونأكد المعلومات من المخزن. ثقتكم هي أغلى حاجة عندنا.</p>
+
+      <p style="font-size:1.3rem; margin:30px 0; text-align:center;">
+        <strong>جاهزين نستقبل طلبك دلوقتي!</strong><br>
+        واتساب: <a href="https://wa.me/201273193745" style="color:#25D366; font-weight:bold;">+20 12 73193745</a>
+      </p>
+      <p style="text-align:center; color:#555;">
+        رد سريع خلال دقايق في أغلب الأوقات
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- مودال الأسئلة الشائعة - الـ10 كاملة بالإجابات -->
+<div id="faqModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>الأسئلة الشائعة</h2>
+      <button class="close-btn" onclick="closeModal('faqModal')">×</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>إزاي أطلب من كوين ستور؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>اختاري المنتجات من الموقع أو من الواتساب، أضيفيها للسلة، اكتبي عنوانك ورقمك، وبنبعتلك تأكيد الطلب مع إجمالي السعر ونص المبلغ المطلوب مقدمًا.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>هل الدفع كاش عند الاستلام ولا لازم أدفع كامل؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>بنطلب نص المبلغ مقدمًا (فوري أو إنستاباي)، ولما المندوب يوصل بتدفعي الباقي كاش. ده عشان نضمن جدية الطلب ونغطي تكاليف الشحن.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>الطلب بيوصل في قد إيه؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>القاهرة والجيزة: 1–4 أيام عمل. باقي المحافظات: 2–6 أيام عمل حسب المنطقة وشركة الشحن.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>هل في إرجاع لو المنتج مش عاجبني؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>أيوه، لو في عيب مصنعي أو المنتج مختلف عن الصورة والوصف، بنقبل الإرجاع خلال 7 أيام من استلام الطلب (بعد فحص المنتج).</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>تكلفة الشحن كام؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>تتراوح بين 40–90 جنيه داخل القاهرة والجيزة، وبين 70–150 جنيه لباقي المحافظات حسب الوزن والشركة.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>هل بتبيعوا بالجملة؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>أيوه، بنوفر أسعار جملة للكميات الكبيرة (ابدأي من 5–10 قطع حسب المنتج). كلمنا على الواتساب للتفاصيل.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>إزاي أعرف المنتج متوفر ولا لأ؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>كل المنتجات المعروضة حاليًا متوفرة في المخزون، لو خلّص بنزيلها فورًا من الموقع والجروب.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>هل في خصومات للطلبات الكبيرة؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>أكيد، بنعمل خصومات إضافية للطلبات فوق 3000 جنيه أو كميات معينة. اسألي على الواتساب.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>ممكن أغير عنوان التوصيل بعد ما أطلب؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>لو الطلب لسة ما اتشحنش، أيوه ممكن. بس لو خرج بالفعل، مش هنقدر نغيره.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleAnswer(this)">
+          <span>إزاي أدفع النص مقدمًا؟</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>عن طريق فوري – إنستاباي – تحويل بنكي (CIB أو البنك الأهلي). بنبعتلك الكود أو رقم الحساب بعد تأكيد الطلب.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(modalId) {
+  document.getElementById(modalId).style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = "none";
+  document.body.style.overflow = "auto";
+}
+
+window.onclick = function(event) {
+  if (event.target.classList.contains('modal')) {
+    closeModal(event.target.id);
+  }
+}
+
+function toggleAnswer(el) {
+  const answer = el.nextElementSibling;
+  const isActive = answer.classList.contains('active');
+
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+
+  if (!isActive) {
+    answer.classList.add('active');
+    el.classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
